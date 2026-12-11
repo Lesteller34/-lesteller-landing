@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesteller · Desarrollo de software</title>
+  <meta name="description" content="Portafolio personal de Lesteller: proyectos web con C#, .NET y SQL Server.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --line: #262b35;
+      --text: #e8e6e1;
+      --muted: #9aa0ab;
+      --accent: #e9a23b;
+      --accent-soft: rgba(233, 162, 59, .12);
+      --radius: 14px;
+      --max: 1040px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Navegación */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 17, 21, .85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 28px; font-size: .95rem; color: var(--muted); }
+    nav ul a:hover { color: var(--text); }
+
+    /* Portada */
+    header.hero { padding: 120px 0 96px; position: relative; overflow: hidden; }
+    header.hero::before {
+      content: ""; position: absolute; inset: -40% -10% auto auto; width: 620px; height: 620px;
+      background: radial-gradient(circle, var(--accent-soft), transparent 65%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .85rem; color: var(--accent); font-weight: 500;
+      border: 1px solid rgba(233, 162, 59, .35); border-radius: 999px; padding: 6px 14px;
+      margin-bottom: 28px;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 {
+      font-family: "Fraunces", Georgia, serif; font-weight: 700;
+      font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.05; letter-spacing: -.02em;
+      max-width: 18ch;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { margin-top: 24px; font-size: 1.15rem; color: var(--muted); max-width: 56ch; }
+    .actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: .95rem;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #1a1205; }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    /* Secciones */
+    section { padding: 88px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+    h2 { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: clamp(1.8rem, 3.5vw, 2.4rem); letter-spacing: -.01em; }
+    .section-head p { color: var(--muted); max-width: 46ch; }
+
+    /* Proyectos */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; gap: 14px;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .card:hover { border-color: rgba(233, 162, 59, .5); transform: translateY(-3px); }
+    .card .tag { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 600; }
+    .card h3 { font-size: 1.35rem; font-weight: 600; }
+    .card p { color: var(--muted); font-size: .97rem; flex: 1; }
+    .stack { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stack li { list-style: none; font-size: .8rem; color: var(--text); background: #1f232c; border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; }
+    .card .links { display: flex; gap: 18px; font-size: .92rem; font-weight: 500; margin-top: 4px; }
+    .card .links a { color: var(--accent); }
+    .card .links a:hover { text-decoration: underline; }
+
+    /* Habilidades */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .skill { padding: 24px; border-left: 2px solid var(--accent); background: linear-gradient(90deg, var(--accent-soft), transparent 70%); border-radius: 0 var(--radius) var(--radius) 0; }
+    .skill h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+    .skill p { color: var(--muted); font-size: .93rem; }
+
+    /* Contacto */
+    .contact { text-align: center; }
+    .contact h2 { margin-bottom: 14px; }
+    .contact p { color: var(--muted); margin: 0 auto 32px; max-width: 48ch; }
+    .contact .actions { justify-content: center; margin-top: 0; }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: .88rem; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 640px) {
+      nav ul { gap: 18px; font-size: .9rem; }
+      header.hero { padding: 80px 0 64px; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a href="#" class="logo">lesteller<span>.</span></a>
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Ingeniería Informática · UNED</span>
+      <h1>Construyo software que <em>resuelve</em> problemas reales.</h1>
+      <p class="lead">
+        Desarrollo aplicaciones web con C#, .NET y SQL Server, desde la base de datos hasta la interfaz,
+        para organizaciones que necesitan ordenar su información y trabajar mejor.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#proyectos">Ver proyectos →</a>
+        <a class="btn btn-ghost" href="https://github.com/Lesteller34" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Proyectos</h2>
+        <p>Algunos de los sistemas en los que he trabajado.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag">Trabajo final de graduación</span>
+          <h3>ASCOJUBO · Sistema de gestión</h3>
+          <p>
+            Aplicación web para la gestión académica y administrativa de las sedes de ASCOJUBO:
+            estudiantes, profesores, cursos, grupos, matrícula y notas, certificaciones en PDF,
+            reportes consolidados y control de acceso por roles y sedes.
+          </p>
+          <ul class="stack">
+            <li>ASP.NET Core MVC</li><li>.NET 8</li><li>EF Core</li><li>SQL Server</li><li>Identity</li>
+          </ul>
+          <div class="links">
+            <a href="https://lesteller34-001-site1.ktempurl.com" target="_blank" rel="noopener">Abrir sistema ↗</a>
+            <a href="https://github.com/Lesteller34/ASCOJUBO" target="_blank" rel="noopener">Código ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Proyecto</span>
+          <h3>SITFP</h3>
+          <p>
+            Proyecto desarrollado en C#. Agrega aquí una descripción breve de qué hace y para quién.
+          </p>
+          <ul class="stack">
+            <li>C#</li><li>.NET</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/Lesteller34/SITFP" target="_blank" rel="noopener">Código ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Habilidades</h2>
+        <p>Con qué trabajo día a día.</p>
+      </div>
+      <div class="skills">
+        <div class="skill">
+          <h4>Back-end</h4>
+          <p>C#, ASP.NET Core MVC, APIs, autenticación y autorización con Identity.</p>
+        </div>
+        <div class="skill">
+          <h4>Datos</h4>
+          <p>SQL Server, Entity Framework Core (Code First), migraciones y reportes.</p>
+        </div>
+        <div class="skill">
+          <h4>Front-end</h4>
+          <p>Razor, HTML, CSS, JavaScript y Bootstrap.</p>
+        </div>
+        <div class="skill">
+          <h4>Despliegue</h4>
+          <p>Git y GitHub, hosting en IIS, dominios, DNS y certificados SSL.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <h2>¿Hablamos?</h2>
+      <p>Si tienes un proyecto en mente o quieres saber más de mi trabajo, escríbeme.</p>
+      <div class="actions">
+        <!-- Cambia este correo por el tuyo -->
+        <a class="btn btn-primary" href="mailto:tu-correo@ejemplo.com">Enviar correo</a>
+        <a class="btn btn-ghost" href="https://github.com/Lesteller34" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="anio">2026</span> Lesteller</span>
+      <span>lesteller.com</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("anio").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
